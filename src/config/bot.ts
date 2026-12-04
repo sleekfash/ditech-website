@@ -4,6 +4,10 @@
 // ============================================================================
 
 import orckaLogo from "@/assets/orcka-logo.png";
+import { site } from "@/config/site";
+
+export const STANDALONE_ORCKA_ACTIVE = false;
+export const STANDALONE_ORCKA_URL = site.brand.orckaAppUrl;
 
 export const bot = {
   name: "Orcka",

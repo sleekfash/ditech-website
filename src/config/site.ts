@@ -7,6 +7,9 @@ export const site = {
   brand: {
     name: "DiTech",
     fullName: "DiTech Solutions & Services",
+    url: "https://ditech.website",
+    canonicalUrl: "https://ditech.website/",
+    orckaAppUrl: "https://orcka.ditech.website",
     tagline: "Engineered intelligence, coastal-luxury craft.",
     description:
       "A boutique studio building bespoke AI, automation and legal-tech systems for firms that don't do generic.",

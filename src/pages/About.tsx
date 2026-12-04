@@ -14,13 +14,17 @@ import {
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import Layout from "@/components/layout/Layout";
+import { site } from "@/config/site";
+
+const SITE_URL = site.brand.url;
+const ABOUT_URL = `${SITE_URL}/about`;
 
 const breadcrumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://ditechai.lovable.app/" },
-    { "@type": "ListItem", position: 2, name: "About", item: "https://ditechai.lovable.app/about" },
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "About", item: ABOUT_URL },
   ],
 };
 
@@ -77,9 +81,9 @@ const About = () => {
       <Helmet>
         <title>About — DiTech Solutions & Services</title>
         <meta name="description" content="A boutique studio delivering AI, automation and bespoke development for senior counsel, retailers and SMEs — principal-led, end to end." />
-        <link rel="canonical" href="https://ditechai.lovable.app/about" />
+        <link rel="canonical" href={ABOUT_URL} />
         <meta property="og:title" content="About — DiTech Solutions & Services" />
-        <meta property="og:url" content="https://ditechai.lovable.app/about" />
+        <meta property="og:url" content={ABOUT_URL} />
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
       </Helmet>
       {/* Hero Section */}

@@ -15,4 +15,4 @@ Allow: /
 Disallow: /admin
 Disallow: /auth
 
-Sitemap: https://ditechai.lovable.app/sitemap.xml
+Sitemap: https://ditech.website/sitemap.xml

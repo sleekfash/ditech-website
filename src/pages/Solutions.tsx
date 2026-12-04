@@ -27,13 +27,17 @@ import caseFinance from "@/assets/case-finance.jpg";
 import caseLogistics from "@/assets/case-logistics.jpg";
 import projectCloudArchive from "@/assets/project-cloud-archive.jpg";
 import projectAutomation from "@/assets/project-automation.jpg";
+import { site } from "@/config/site";
+
+const SITE_URL = site.brand.url;
+const SOLUTIONS_URL = `${SITE_URL}/solutions`;
 
 const breadcrumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://ditechai.lovable.app/" },
-    { "@type": "ListItem", position: 2, name: "Solutions", item: "https://ditechai.lovable.app/solutions" },
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "Solutions", item: SOLUTIONS_URL },
   ],
 };
 
@@ -226,9 +230,9 @@ const Solutions = () => {
       <Helmet>
         <title>Solutions — Legal Tech & AI Case Systems | DiTech</title>
         <meta name="description" content="Case management, AI transcription, automated drafting and legal research — bespoke solutions for senior counsel and firms." />
-        <link rel="canonical" href="https://ditechai.lovable.app/solutions" />
+        <link rel="canonical" href={SOLUTIONS_URL} />
         <meta property="og:title" content="Solutions — Legal Tech & AI Case Systems | DiTech" />
-        <meta property="og:url" content="https://ditechai.lovable.app/solutions" />
+        <meta property="og:url" content={SOLUTIONS_URL} />
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
       </Helmet>
       <SectionScrollSpy sections={spySections} />

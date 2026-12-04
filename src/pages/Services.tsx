@@ -45,6 +45,10 @@ import practiceEcommerce from "@/assets/practice-ecommerce.jpg";
 import practiceCloud from "@/assets/practice-cloud.jpg";
 import practiceData from "@/assets/practice-data.jpg";
 import developerAiConsultant from "@/assets/developer-ai-consultant.jpeg.asset.json";
+import { site } from "@/config/site";
+
+const SITE_URL = site.brand.url;
+const SERVICES_URL = `${SITE_URL}/services`;
 
 // Visual preview per practice — 16:10 editorial stills, 1280×800 source.
 const practicePreviews: Record<string, { src: string; alt: string; caption: string }> = {
@@ -354,7 +358,7 @@ const Services = () => {
         "@type": "Service",
         name: s.title,
         description: s.description,
-        url: `https://ditechai.lovable.app/services#${s.id}`,
+        url: `${SERVICES_URL}#${s.id}`,
       },
     })),
   };
@@ -362,8 +366,8 @@ const Services = () => {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://ditechai.lovable.app/" },
-      { "@type": "ListItem", position: 2, name: "Services", item: "https://ditechai.lovable.app/services" },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Services", item: SERVICES_URL },
     ],
   };
 
@@ -375,9 +379,9 @@ const Services = () => {
           name="description"
           content="Six practices, one atelier — AI automation, workflow orchestration, custom development, cloud, data analytics, and curated hardware."
         />
-        <link rel="canonical" href="https://ditechai.lovable.app/services" />
+        <link rel="canonical" href={SERVICES_URL} />
         <meta property="og:title" content="Services — DiTech Solutions & Services" />
-        <meta property="og:url" content="https://ditechai.lovable.app/services" />
+        <meta property="og:url" content={SERVICES_URL} />
         <script type="application/ld+json">{JSON.stringify(itemListLd)}</script>
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
       </Helmet>

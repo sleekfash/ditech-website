@@ -1,5 +1,9 @@
 # Roadmap
 
+## In progress — Phase 1 domain centralization
+- [ ] Centralize the parent and standalone Orcka domains in TypeScript configuration.
+- [ ] Update primary metadata, page canonical/structured URLs, sitemap, and robots sitemap reference.
+
 ## In progress — Visitor accounts for Workflow Advisor
 - [ ] Add email/password signup and sign-in with email confirmation, plus Google sign-in.
 - [ ] Require confirmed accounts and enforce a three-recommendation UTC-day quota per account alongside the existing IP limit.

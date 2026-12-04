@@ -15,13 +15,17 @@ import blogLegalTech from "@/assets/blog-legal-tech.jpg";
 import blogTranscription from "@/assets/blog-transcription.jpg";
 import caseRetail from "@/assets/case-retail.jpg";
 import projectCloudArchive from "@/assets/project-cloud-archive.jpg";
+import { site } from "@/config/site";
+
+const SITE_URL = site.brand.url;
+const BLOG_URL = `${SITE_URL}/blog`;
 
 const breadcrumbLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: "https://ditechai.lovable.app/" },
-    { "@type": "ListItem", position: 2, name: "Blog", item: "https://ditechai.lovable.app/blog" },
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+    { "@type": "ListItem", position: 2, name: "Blog", item: BLOG_URL },
   ],
 };
 
@@ -166,9 +170,9 @@ const Blog = () => {
       <Helmet>
         <title>Blog — Insights on AI, Automation & Legal Tech | DiTech</title>
         <meta name="description" content="Articles on AI in legal practice, workflow orchestration, e-commerce automation and bespoke development from the DiTech studio." />
-        <link rel="canonical" href="https://ditechai.lovable.app/blog" />
+        <link rel="canonical" href={BLOG_URL} />
         <meta property="og:title" content="Blog — Insights on AI, Automation & Legal Tech | DiTech" />
-        <meta property="og:url" content="https://ditechai.lovable.app/blog" />
+        <meta property="og:url" content={BLOG_URL} />
         <script type="application/ld+json">{JSON.stringify(breadcrumbLd)}</script>
       </Helmet>
       {/* Hero Section */}
