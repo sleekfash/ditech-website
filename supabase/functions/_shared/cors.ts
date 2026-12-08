@@ -1,4 +1,8 @@
-const ALLOWED_ORIGINS = [
+// Parent site, standalone Orcka app, and legacy aliases kept during the move.
+export const ALLOWED_ORIGINS = [
+  "https://ditech.website",
+  "https://www.ditech.website",
+  "https://orcka.ditech.website",
   "https://ditechai.lovable.app",
   "https://ditech.solutions",
   "https://www.ditech.solutions",

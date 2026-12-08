@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { RotateCcw, Copy, RefreshCw, Check } from "lucide-react";
 import { useState } from "react";
 import Layout from "@/components/layout/Layout";
@@ -26,10 +26,24 @@ import {
 } from "@/components/ai-elements/prompt-input";
 import { Shimmer } from "@/components/ai-elements/shimmer";
 import { useOrckaChat } from "@/hooks/useOrckaChat";
-import { bot } from "@/config/bot";
+import { bot, STANDALONE_ORCKA_ACTIVE } from "@/config/bot";
+import { buildOrckaHandoffUrl } from "@/lib/orckaHandoff";
+import OrckaHandoffCard from "@/components/ask/OrckaHandoffCard";
 import { supabase } from "@/integrations/supabase/client";
 
 const Ask = () => {
+  const [searchParams] = useSearchParams();
+  if (STANDALONE_ORCKA_ACTIVE) {
+    return (
+      <Layout>
+        <OrckaHandoffCard href={buildOrckaHandoffUrl(searchParams.get("q"))} />
+      </Layout>
+    );
+  }
+  return <AskChat />;
+};
+
+const AskChat = () => {
   const { messages, status, publicConfig, send, stop, reset, regenerate } =
     useOrckaChat();
   const [copiedId, setCopiedId] = useState<string | null>(null);

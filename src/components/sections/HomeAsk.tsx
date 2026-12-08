@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MessageResponse } from "@/components/ai-elements/message";
 import { supabase } from "@/integrations/supabase/client";
-import { bot } from "@/config/bot";
+import { bot, STANDALONE_ORCKA_ACTIVE } from "@/config/bot";
+import { buildOrckaHandoffUrl } from "@/lib/orckaHandoff";
 
 // One-off question box — no history kept.
 const HomeAsk = () => {
@@ -106,9 +107,15 @@ const HomeAsk = () => {
         {(answer || busy) && (
           <div className="mt-6 rounded-2xl border border-border bg-card p-5 text-left" aria-live="polite">
             {answer ? <MessageResponse>{answer}</MessageResponse> : <p className="text-sm text-muted-foreground">Thinking…</p>}
-            <Link to="/ask" className="mt-3 inline-flex items-center text-sm text-primary hover:underline">
-              Continue in Ask Orcka <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
-            </Link>
+            {STANDALONE_ORCKA_ACTIVE ? (
+              <a href={buildOrckaHandoffUrl(question)} className="mt-3 inline-flex items-center text-sm text-primary hover:underline">
+                Continue in Ask Orcka <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+            ) : (
+              <Link to="/ask" className="mt-3 inline-flex items-center text-sm text-primary hover:underline">
+                Continue in Ask Orcka <ArrowRight className="ml-1 h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         )}
       </div>

@@ -4,6 +4,13 @@
 - [x] Centralize the parent and standalone Orcka domains in TypeScript configuration.
 - [x] Update primary metadata, page canonical/structured URLs, sitemap, and robots sitemap reference.
 
+## Done — Phase 2 CORS and parent hand-off hooks
+- [x] Allow ditech.website, www.ditech.website and orcka.ditech.website in the shared backend origin list; ai-chat and contact-form use it.
+- [x] /ask shows a 3-second hand-off card (with ?q= passthrough) and the homepage quick-ask links to the standalone app, both behind STANDALONE_ORCKA_ACTIVE (off).
+
+## Next — Standalone Orcka app
+- [ ] Build and deploy the standalone app at orcka.ditech.website, then switch STANDALONE_ORCKA_ACTIVE on.
+
 ## Done — Visitor accounts for Workflow Advisor
 - [x] Add email/password signup and sign-in with email confirmation, plus Google sign-in.
 - [x] Require confirmed accounts and enforce a three-recommendation UTC-day quota per account alongside the existing IP limit.
