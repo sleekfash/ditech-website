@@ -38,6 +38,7 @@ interface ProductRow {
   in_stock: boolean;
   featured: boolean;
   published: boolean;
+  price_locked: boolean;
   sort_order: number;
 }
 
@@ -427,8 +428,15 @@ const ProductsAdmin = () => {
                   min="0"
                   step="0.01"
                   value={form.price}
+                  disabled={editing?.price_locked === true}
+                  aria-describedby="p-price-help"
                   onChange={(e) => set("price", e.target.value)}
                 />
+                <p id="p-price-help" className="text-xs text-muted-foreground">
+                  {editing?.price_locked
+                    ? "Published product prices are fixed to protect order totals."
+                    : "This price locks when the product is first published."}
+                </p>
               </div>
               <div className="space-y-2">
                 <Label htmlFor="p-original">Was price (optional)</Label>

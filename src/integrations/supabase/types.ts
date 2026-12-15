@@ -404,6 +404,7 @@ export type Database = {
           name: string
           original_price: number | null
           price: number
+          price_locked: boolean
           published: boolean
           rating: number
           reviews: number
@@ -424,6 +425,7 @@ export type Database = {
           name: string
           original_price?: number | null
           price?: number
+          price_locked?: boolean
           published?: boolean
           rating?: number
           reviews?: number
@@ -443,6 +445,7 @@ export type Database = {
           name?: string
           original_price?: number | null
           price?: number
+          price_locked?: boolean
           published?: boolean
           rating?: number
           reviews?: number

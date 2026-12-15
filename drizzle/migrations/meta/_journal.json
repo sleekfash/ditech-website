@@ -29,6 +29,13 @@
       "when": 1797296743397,
       "tag": "0003_tighten_order_and_security_function_access",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797342774540,
+      "tag": "0004_lock_published_product_prices",
+      "breakpoints": true
     }
   ]
 }
