@@ -2,6 +2,7 @@ import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { getTrustedClientIp } from "../_shared/client-ip.ts";
 
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX = 5;
@@ -42,11 +43,10 @@ serve(async (req) => {
       Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!
     );
 
-    const forwardedFor = req.headers.get("x-forwarded-for");
-    const ip =
-      req.headers.get("x-real-ip") ||
-      (forwardedFor ? forwardedFor.split(",").at(-1)?.trim() : null) ||
-      "unknown";
+    const ip = getTrustedClientIp(req);
+    if (!ip) {
+      return json({ error: "The request could not be verified. Please try again shortly." }, 503);
+    }
 
     const windowStart = new Date(Date.now() - RATE_LIMIT_WINDOW_MS).toISOString();
     const { count } = await supabase

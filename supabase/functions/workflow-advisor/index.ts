@@ -4,6 +4,7 @@ import { buildWorkflowInstructions, WorkflowAdvisorSchema } from "./schema.ts";
 import { addGatewayHeaders, createWorkflowAdvice } from "./responses.ts";
 
 import { isAllowedOrigin } from "../_shared/cors.ts";
+import { getTrustedClientIp } from "../_shared/client-ip.ts";
 
 function corsHeaders(req: Request) {
   const origin = req.headers.get("origin") ?? "";
@@ -21,13 +22,6 @@ function jsonResponse(req: Request, status: number, body: Record<string, unknown
   headers.set("Content-Type", "application/json");
   if (extraHeaders) extraHeaders.forEach((value, name) => headers.set(name, value));
   return new Response(JSON.stringify(body), { status, headers });
-}
-
-function requestIp(req: Request) {
-  const forwardedFor = req.headers.get("x-forwarded-for");
-  return req.headers.get("x-real-ip") ||
-    (forwardedFor ? forwardedFor.split(",").at(-1)?.trim() : null) ||
-    "unknown";
 }
 
 async function hashIdentifier(value: string) {
@@ -123,7 +117,11 @@ Deno.serve(async (req) => {
       return jsonResponse(req, 403, { error: "Please confirm your email before requesting recommendations." });
     }
 
-    const identifier = await hashIdentifier(requestIp(req));
+    const clientIp = getTrustedClientIp(req);
+    if (!clientIp) {
+      return jsonResponse(req, 503, { error: "The advisor is temporarily unavailable. Please try again shortly." });
+    }
+    const identifier = await hashIdentifier(clientIp);
     const { data: allowed, error: limitError } = await service.rpc("consume_workflow_advisor_rate_limit", {
       p_identifier: identifier,
     });

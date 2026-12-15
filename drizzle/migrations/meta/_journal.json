@@ -22,6 +22,13 @@
       "when": 1795228494685,
       "tag": "0002_workflow_advisor_daily_quota",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797296743397,
+      "tag": "0003_tighten_order_and_security_function_access",
+      "breakpoints": true
     }
   ]
 }

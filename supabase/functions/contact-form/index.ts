@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { getTrustedClientIp } from "../_shared/client-ip.ts";
 
 // Server-side validation schema
 const ContactSchema = z.object({
@@ -78,11 +79,14 @@ serve(async (req) => {
     const supabaseKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseKey);
 
-    // Get client IP — use rightmost x-forwarded-for value (infrastructure-set, not client-controlled)
-    const forwardedFor = req.headers.get("x-forwarded-for");
-    const ip = req.headers.get("x-real-ip") || 
-               (forwardedFor ? forwardedFor.split(",").at(-1)?.trim() : null) || 
-               "unknown";
+    // Only the gateway-provided address may identify a public rate-limit bucket.
+    const ip = getTrustedClientIp(req);
+    if (!ip) {
+      return new Response(
+        JSON.stringify({ error: "The request could not be verified. Please try again shortly." }),
+        { status: 503, headers: { ...getCorsHeaders(req), "Content-Type": "application/json" } }
+      );
+    }
 
     // Check rate limit
     const isAllowed = await checkRateLimit(supabase, ip);

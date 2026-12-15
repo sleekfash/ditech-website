@@ -29,6 +29,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_id?: string | null
           category?: string | null
@@ -72,7 +73,7 @@ export type Database = {
           max_tokens: number
           model: string
           response_length: string
-          starter_prompts: Json
+          starter_prompts: NonNullable<Json>
           status: string
           system_instructions: string
           tagline: string
@@ -82,6 +83,7 @@ export type Database = {
           use_product_context: boolean
           version: number
         }
+        ComputedFields: never
         Insert: {
           always_cta?: boolean
           bot_name?: string
@@ -94,7 +96,7 @@ export type Database = {
           max_tokens?: number
           model?: string
           response_length?: string
-          starter_prompts?: Json
+          starter_prompts?: NonNullable<Json>
           status?: string
           system_instructions?: string
           tagline?: string
@@ -116,7 +118,7 @@ export type Database = {
           max_tokens?: number
           model?: string
           response_length?: string
-          starter_prompts?: Json
+          starter_prompts?: NonNullable<Json>
           status?: string
           system_instructions?: string
           tagline?: string
@@ -139,6 +141,7 @@ export type Database = {
           question: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           created_at?: string
@@ -169,6 +172,7 @@ export type Database = {
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -193,6 +197,7 @@ export type Database = {
           log_id: string
           role: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -229,6 +234,7 @@ export type Database = {
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string | null
           created_at?: string
@@ -265,6 +271,7 @@ export type Database = {
           project_type: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           budget?: string | null
           company?: string | null
@@ -299,6 +306,7 @@ export type Database = {
           quantity: number
           unit_price: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -350,6 +358,7 @@ export type Database = {
           total: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           currency?: string
@@ -402,6 +411,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           badge?: string | null
           category?: string
@@ -452,6 +462,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -479,6 +490,7 @@ export type Database = {
           id: string
           identifier: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           endpoint: string
@@ -499,6 +511,7 @@ export type Database = {
           request_count: number
           usage_day: string
         }
+        ComputedFields: never
         Insert: {
           account_hash: string
           request_count?: number
@@ -516,7 +529,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      cleanup_rate_limits: { Args: never; Returns: undefined }
+      cleanup_rate_limits: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       consume_workflow_advisor_daily_limit: {
         Args: { p_account_hash: string }
         Returns: boolean
@@ -526,7 +542,7 @@ export type Database = {
         Returns: boolean
       }
       is_admin: { Args: { _user_id: string }; Returns: boolean }
-      security_lint: { Args: never; Returns: Json }
+      security_lint: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       [_ in never]: never

@@ -3,6 +3,7 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { z } from "https://deno.land/x/zod@v3.22.4/mod.ts";
 
 import { getCorsHeaders } from "../_shared/cors.ts";
+import { getTrustedClientIp } from "../_shared/client-ip.ts";
 
 // Callers may only submit user messages. Assistant turns are never accepted
 // from the request — they would let a caller forge conversational context.
@@ -108,10 +109,8 @@ serve(async (req) => {
       });
     }
 
-    const forwardedFor = req.headers.get("x-forwarded-for");
-    const ip = req.headers.get("x-real-ip") ||
-               (forwardedFor ? forwardedFor.split(",").at(-1)?.trim() : null) ||
-               "unknown";
+    // Never let a caller choose an arbitrary address and therefore a fresh quota.
+    const ip = getTrustedClientIp(req) ?? `account:${authData.user.id}`;
 
     const isAllowed = await checkRateLimit(supabase, ip);
     if (!isAllowed) {
